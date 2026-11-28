@@ -1,21 +1,24 @@
 using System;
 
-/// <summary>
-/// Scoreを表す指示用のクラス
-/// </summary>
-public class ScoreUIManager
-{
+namespace KTC.UI
+{ 
     /// <summary>
-    /// スコア表示を変更するためのイベント
+    /// Scoreを表す指示用のクラス
     /// </summary>
-    public event Action<int> ScoreEvent = null;
-
-    /// <summary>
-    /// Score更新(UI)
-    /// </summary>
-    /// <param name="score">更新後の数値</param>
-    public void ChangeScore(int score)
+    public class ScoreUIManager
     {
-        ScoreEvent?.Invoke(score);
+        /// <summary>
+        /// スコア表示を変更するためのイベント
+        /// </summary>
+        public event Action<int> ScoreEvent = null;
+
+        /// <summary>
+        /// Score更新(UI)
+        /// </summary>
+        /// <param name="score">更新後の数値</param>
+        public void ChangeScore(int score)
+        {
+            ScoreEvent?.Invoke(score);
+        }
     }
 }

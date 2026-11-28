@@ -1,30 +1,45 @@
 using UnityEngine;
 using UnityEngine.UI;
 
-[RequireComponent(typeof(Text))]
-public class PointMagnificationUI : MonoBehaviour
+namespace KTC.UI
 {
-    [SerializeField, HideInInspector] private Text _text = null;
-
-    private void OnValidate()
+    /// <summary>
+    /// Score倍率テキストを管理するクラス
+    /// </summary>
+    [RequireComponent(typeof(Text))]
+    public class PointMagnificationUI : MonoBehaviour
     {
-        _text = GetComponent<Text>();
-    }
+        [SerializeField, HideInInspector] private Text _text = null;
 
-    // Start is called once before the first execution of Update after the MonoBehaviour is created
-    void Start()
-    {
-        _text.text = 100.ToString();
-        UIManager.Instance.MagnificationUI.PointMagnificationEvent += ChangeValue;
-    }
+        private void OnValidate()
+        {
+            _text = GetComponent<Text>();
+        }
 
-    private void OnDisable()
-    {
-        UIManager.Instance.MagnificationUI.PointMagnificationEvent -= ChangeValue;
-    }
+        private void OnEnable()
+        {
+            //内容を初期化
+            _text.text = Common.Consts.INITIAL_VALUE.ToString();
+            //イベントの追加
+            UIManager.Instance.Magnification.PointMagnificationEvent += ChangeValue;
+        }
 
-    void ChangeValue(int mag)
-    {
-        _text.text = mag.ToString();
+        private void OnDisable()
+        {
+            //イベントの削除
+            if (UIManager.Instance != null)
+            {
+                UIManager.Instance.Magnification.PointMagnificationEvent -= ChangeValue;
+            }
+        }
+
+        /// <summary>
+        /// 表示内容の変更
+        /// </summary>
+        /// <param name="mag"></param>
+        private void ChangeValue(int mag)
+        {
+            _text.text = mag.ToString();
+        }
     }
 }
