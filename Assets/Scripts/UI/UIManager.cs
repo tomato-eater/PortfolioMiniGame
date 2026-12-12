@@ -1,42 +1,46 @@
 using UnityEngine;
 
-/// <summary>
-/// UIを司るクラス
-/// </summary>
-public class UIManager : MonoBehaviour
+namespace KTC.UI
 {
     /// <summary>
-    /// UIの
+    /// UIを司るクラス
     /// </summary>
-    public static UIManager Instance { get; private set; } = null;  
-
-    /// <summary>
-    /// メッセージUIの
-    /// </summary>
-    public MessageUIManager MessageUI { get; private set; } = new();
-
-    /// <summary>
-    /// ポイント倍率UIの
-    /// </summary>
-    public PointMagnificationUIManager MagnificationUI { get; private set; } = new();
-
-    /// <summary>
-    /// スコアのUIの
-    /// </summary>
-    public ScoreUIManager ScoreUI { get; private set; } = new();
-
-
-    private void Awake()
+    public class UIManager : MonoBehaviour
     {
-        if(Instance != null)
+        /// <summary>
+        /// UIの
+        /// </summary>
+        public static UIManager Instance { get; private set; } = null;
+
+        /// <summary>
+        /// メッセージUIの
+        /// </summary>
+        public MessageUIManager Message { get; private set; } = new();
+
+        /// <summary>
+        /// ポイント倍率UIの
+        /// </summary>
+        public PointMagnificationUIManager Magnification { get; private set; } = new();
+
+        /// <summary>
+        /// スコアのUIの
+        /// </summary>
+        public ScoreUIManager Score { get; private set; } = new();
+
+
+        private void Awake()
         {
-            Destroy(gameObject);
+            if (Instance != null && Instance != this)
+            {
+                Destroy(gameObject);
+                return;
+            }
+            Instance = this;
         }
-        Instance = this;
-    }
 
-    private void OnDestroy()
-    {
-        Instance = null;
+        private void OnDestroy()
+        {
+            Instance = null;
+        }
     }
 }

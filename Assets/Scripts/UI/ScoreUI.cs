@@ -1,30 +1,45 @@
 using UnityEngine;
 using UnityEngine.UI;
 
-[RequireComponent(typeof(Text))]
-public class ScoreUI : MonoBehaviour
+namespace KTC.UI
 {
-    [SerializeField, HideInInspector] private Text _text = null;
-
-    private void OnValidate()
+    /// <summary>
+    /// スコアテキストを管理するクラス
+    /// </summary>
+    [RequireComponent(typeof(Text))]
+    public class ScoreUI : MonoBehaviour
     {
-        _text = GetComponent<Text>();
-    }
+        [SerializeField, HideInInspector] private Text _text = null;
 
-    // Start is called once before the first execution of Update after the MonoBehaviour is created
-    void Start()
-    {
-        _text.text = 0.ToString();
-        UIManager.Instance.ScoreUI.ScoreEvent += ChangeScore;
-    }
+        private void OnValidate()
+        {
+            _text = GetComponent<Text>();
+        }
 
-    private void OnDisable()
-    {
-        UIManager.Instance.ScoreUI.ScoreEvent -= ChangeScore;
-    }
+        private void OnEnable()
+        {
+            //表示内容の初期化
+            _text.text = 0.ToString();
+            //イベントの追加
+            UIManager.Instance.Score.ScoreEvent += ChangeScore;
+        }
 
-    void ChangeScore(int score)
-    {
-        _text.text = score.ToString();
+        private void OnDisable()
+        {
+            //イベントの削除
+            if (UIManager.Instance != null)
+            {
+                UIManager.Instance.Score.ScoreEvent -= ChangeScore;
+            }
+        }
+
+        /// <summary>
+        /// 表示内容の変更
+        /// </summary>
+        /// <param name="score"></param>
+        private void ChangeScore(int score)
+        {
+            _text.text = score.ToString();
+        }
     }
 }

@@ -1,19 +1,24 @@
 using System;
 
-/// <summary>
-/// メッセージの指示用のクラス
-/// </summary>
-public class MessageUIManager
+namespace KTC.UI
 {
     /// <summary>
-    /// 普通のメッセージを出すためのイベント
+    /// メッセージの指示用のクラス
     /// </summary>
-    public event Action<string> NormalEvent = null;
-
-    public void NormalMessage(string message)
+    public class MessageUIManager
     {
-        NormalEvent?.Invoke(message);
+        /// <summary>
+        /// 普通のメッセージを出すためのイベント
+        /// </summary>
+        public event Action<string> NormalEvent = null;
+
+        /// <summary>
+        /// メッセージを表示・徐々に薄くする
+        /// </summary>
+        /// <param name="message">表示したい内容</param>
+        public void NormalMessage(string message)
+        {
+            NormalEvent?.Invoke(message);
+        }
     }
-
-
 }
