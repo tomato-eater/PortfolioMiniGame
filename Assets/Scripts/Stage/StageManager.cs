@@ -1,6 +1,5 @@
 using System.Collections.Generic;
 using UnityEngine;
-using UnityEngine.Serialization;
 
 namespace KTC.Stage
 {
@@ -11,7 +10,7 @@ namespace KTC.Stage
     {
         [SerializeField, Min(0)] private float _initialMoveSpeed = 5;
 
-        [SerializeField, Min(5)] private int _stageMaximumNumber = 5;
+        [SerializeField, Min(1)] private int _stageMaximumNumber = 5;
 
         [SerializeField] private BackGroundController _backGroundController = null;
 
@@ -28,7 +27,7 @@ namespace KTC.Stage
         {
             if (!_backGroundController)
             {
-                Debug.LogError($"{gameObject.name} に BackGroundController が未割当");
+                Debug.LogError($"{gameObject.name} に BackGroundController が未割当", this);
                 return;
             }
 
@@ -38,9 +37,19 @@ namespace KTC.Stage
                 GameObject stageObject = Instantiate(stage);
                 stageObject.transform.position = Vector3.zero;
                 stageObject.SetActive(false);
-                _standByStage.Add(stageObject.GetComponent<StageController>());
+
+                if(stageObject.TryGetComponent(out StageController stageController))
+                {
+                    _standByStage.Add(stageController);
+                }
+                else
+                {
+                    Debug.LogWarning($"{stageObject.name} に StageController が未割当");
+                    continue;
+                }
             }
 
+            //ステージが予定数より少なければ念のためにそれより1つ少ない数を生成
             int stageCount = Mathf.Min(_standByStage.Count - 1, _stageMaximumNumber);
             for (int i = 0; i < stageCount; i++)
             {

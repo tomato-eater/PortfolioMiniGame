@@ -2,11 +2,9 @@ using Cysharp.Threading.Tasks;
 using System;
 using System.Threading;
 using UnityEngine;
-using UnityEngine.Serialization;
 
 namespace KTC.Core
 {
-
     /// <summary>
     /// ゲーム全体を司るクラス
     /// </summary>
@@ -47,31 +45,41 @@ namespace KTC.Core
             Instance = this;
         }
 
+        private void OnEnable()
+        {
+            _myToken = new();
+            _otherToken = new();
+            _magToken = new();
+            _scoreToken = new();
+        }
+
         // Start is called once before the first execution of Update after the MonoBehaviour is created
         void Start()
         {
-            if (!_player)
+            if (!_stageManager)
             {
-                Debug.Log($"{gameObject.name} に Player が未割当");
+                Debug.LogError($"{gameObject.name} に StageManagerが未割当", this);
                 enabled = false;
                 return;
             }
 
             _isPlay = false;
 
-            //イベントの追加
-            _player.DeathEvent += DeathPlayer;
-
-            _myToken = new();
-            _otherToken = new();
-            _magToken = new();
-            _scoreToken = new();
 
             BeforeStartingAsync().Forget();
         }
 
         private void OnDisable()
         {
+            if (!_player)
+            {
+                Debug.LogError($"{gameObject.name} に Player が未割当", this);
+                enabled = false;
+                return;
+            }
+            //イベントの追加
+            _player.DeathEvent += DeathPlayer;
+
             //非同期処理の停止
             CancelToken(_otherToken);
             CancelToken(_myToken);
@@ -102,20 +110,24 @@ namespace KTC.Core
         /// <returns>Void</returns>
         async UniTaskVoid BeforeStartingAsync()
         {
-            await UniTask.Delay(TimeSpan.FromSeconds(_firstWait), cancellationToken: _myToken.Token);
+            if (UI.UIManager.Instance)
+            {
+                await UniTask.Delay(TimeSpan.FromSeconds(_firstWait), cancellationToken: _myToken.Token);
 
-            //Playerの ウォーミングアップ を再生後、ジャンプ可能にする
-            await _player.PlayWarningUpAsync(_otherToken.Token);
-            _player.EnableOperation();
+                //Playerの ウォーミングアップ を再生後、ジャンプ可能にする
+                await _player.PlayWarningUpAsync(_otherToken.Token);
+                _player.EnableOperation();
 
-            UI.UIManager.Instance.Message.NormalMessage(Common.Consts.READY_MESSAGE);
+                UI.UIManager.Instance.Message.NormalMessage(Common.Consts.READY_MESSAGE);
 
-            await UniTask.Delay(TimeSpan.FromSeconds(_countDown), cancellationToken: _myToken.Token);
+                await UniTask.Delay(TimeSpan.FromSeconds(_countDown), cancellationToken: _myToken.Token);
 
-            UI.UIManager.Instance.Message.NormalMessage(Common.Consts.START_MESSAGE);
+                UI.UIManager.Instance.Message.NormalMessage(Common.Consts.START_MESSAGE);
 
-            _player.GameStart();
-            _isPlay = true;
+                _player.GameStart();
+                _isPlay = true;
+            }
+
             AddMagAsync().Forget();
             AddTimeScoreAsync().Forget();
         }
@@ -166,8 +178,6 @@ namespace KTC.Core
             CancelToken(_myToken);
             CancelToken(_magToken);
             CancelToken(_scoreToken);
-
-            Debug.Log("あなたは死んだ!");
         }
 
         async UniTask AddTimeScoreAsync()

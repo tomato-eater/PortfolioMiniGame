@@ -18,7 +18,6 @@ namespace KTC.Player
         private static readonly int FALL_HASH = Animator.StringToHash("FallSpeed");
 
 
-        [SerializeField] private Core.InputManager _inputManager = null;
         [SerializeField] private LayerMask _groundMask = default;
         [SerializeField] private float _defaultPositionX = -1.8f;
         [SerializeField, Range(0.1f, 5.25f)] private float _jumpPower = 5;
@@ -55,8 +54,20 @@ namespace KTC.Player
 
         private void Start()
         {
+            //入力が有効かの確認
+            if (!Core.InputManager.Instance)
+            {
+                Debug.LogError("InputManager が生成されていない");
+                return;
+            }
             _enableOperation = false;
             _isPlay = false;
+
+            if(_warmingAnimator == null || _runAnimator == null)
+            {
+                Debug.LogError($"{gameObject.name} で アニメーターの設定ができていない");
+                return;
+            }
 
             _animator.runtimeAnimatorController = _warmingAnimator;
         }
@@ -94,21 +105,14 @@ namespace KTC.Player
         // Update is called once per frame
         void Update()
         {
-            //入力が有効かの確認
-            if (!_inputManager)
-            {
-                Debug.LogError($"{gameObject.name}に InputManager が未割当");
-                return;
-            }
-
-            if (!_enableOperation) return;
+            if (!_enableOperation || !Core.InputManager.Instance) return;
 
             //ジャンプ入力状況
-            if (_inputManager.IsJumpTrigger)
+            if (Core.InputManager.Instance.IsJumpTrigger)
             {
                 _isJumpTrigger = true;
             }
-            if (_inputManager.IsJumpRelease)
+            if (Core.InputManager.Instance.IsJumpRelease)
             {
                 _isJumpRelease = true;
             }
@@ -135,7 +139,7 @@ namespace KTC.Player
 
         private void FixedUpdate()
         {
-            if (!_inputManager || !_enableOperation)
+            if (!Core.InputManager.Instance || !_enableOperation)
             {
                 return;
             }

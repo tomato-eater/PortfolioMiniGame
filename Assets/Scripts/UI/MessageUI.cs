@@ -24,10 +24,6 @@ namespace KTC.UI
             _outline = GetComponent<Outline>();
         }
 
-        private void Start()
-        {
-        }
-
         private void OnEnable()
         {
             //イベントの登録

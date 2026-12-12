@@ -34,7 +34,14 @@ namespace KTC.Core
         public void AddScore(int addScore)
         {
             Score += (int)(addScore * _scoreMag);
-            UI.UIManager.Instance.Score.ChangeScore(Score);
+            if (UI.UIManager.Instance)
+            {
+                UI.UIManager.Instance.Score.ChangeScore(Score);
+            }
+            else
+            {
+                Debug.LogError($"UIManagerの生成がされていない");
+            }
         }
 
         /// <summary>
@@ -44,7 +51,14 @@ namespace KTC.Core
         public void AddMag(float mag)
         {
             _scoreMag += mag;
-            UI.UIManager.Instance.Magnification.ChangeMagnification(_scoreMag);
+            if (UI.UIManager.Instance)
+            {
+                UI.UIManager.Instance.Magnification.ChangeMagnification(_scoreMag);
+            }
+            else
+            {
+                Debug.LogError($"UIManagerの生成がされていない");
+            }   
         }
     }
 }

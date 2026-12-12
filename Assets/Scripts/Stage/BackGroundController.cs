@@ -1,4 +1,5 @@
 using UnityEngine;
+using UnityEngine.UI;
 
 namespace KTC.Stage
 {
@@ -7,9 +8,9 @@ namespace KTC.Stage
     /// </summary>
     public class BackGroundController : MonoBehaviour
     {
-        [SerializeField] private Material _firstBack = null;
-        [SerializeField] private Material _secondBack = null;
-        [SerializeField] private Material _mostBack = null;
+        [SerializeField] private Image _firstBack = null;
+        [SerializeField] private Image _secondBack = null;
+        [SerializeField] private Image _mostBack = null;
 
         private float _firstOffsetX = 0f;
         private float _secondOffsetX = 0f;
@@ -60,9 +61,9 @@ namespace KTC.Stage
         {
             if (!_firstBack || !_secondBack || !_mostBack) return;
 
-            _firstBack.mainTextureOffset = new Vector2(_firstOffsetX, 0);
-            _secondBack.mainTextureOffset = new Vector2(_secondOffsetX, 0);
-            _mostBack.mainTextureOffset = new Vector2(_mostOffsetX, 0);
+            _firstBack.material.mainTextureOffset = new Vector2(_firstOffsetX, 0);
+            _secondBack.material.mainTextureOffset = new Vector2(_secondOffsetX, 0);
+            _mostBack.material.mainTextureOffset = new Vector2(_mostOffsetX, 0);
         }
     }
 }

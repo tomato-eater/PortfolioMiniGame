@@ -9,6 +9,11 @@ namespace KTC.Core
     [RequireComponent(typeof(PlayerInput))]
     public class InputManager : MonoBehaviour
     {
+        /// <summary>
+        /// 入力のインスタンス
+        /// </summary>
+        public static InputManager Instance { get; private set; } = null;
+
         [SerializeField, HideInInspector] private PlayerInput _playerInput = null;
         private InputAction _jumpAction = null;
 
@@ -19,7 +24,19 @@ namespace KTC.Core
 
         private void Awake()
         {
-            _jumpAction = _playerInput.actions["Jump"];
+            if(Instance != null && Instance != this)
+            {
+                Destroy(gameObject);
+                return;
+            }
+            Instance = this;
+
+            _jumpAction = _playerInput.actions.FindAction("Jump", true);
+        }
+
+        private void OnDestroy()
+        {
+            Instance = null;
         }
 
         /// <summary>

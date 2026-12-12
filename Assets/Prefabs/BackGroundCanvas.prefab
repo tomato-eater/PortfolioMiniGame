@@ -192,9 +192,9 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: d14890249445dc04e86194570bba6734, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::BackGroundController
-  _firstBack: {fileID: 2100000, guid: ee2d7ea2e44097f46a168ec71ae67b4d, type: 2}
-  _secondBack: {fileID: 2100000, guid: 57d138d9ccda8044c9af2de3746d3b4a, type: 2}
-  _mostBack: {fileID: 2100000, guid: 53cc596a6f02ef54da2a25478441e3ab, type: 2}
+  _firstBack: {fileID: 3366356128519636365}
+  _secondBack: {fileID: 9099804616912199180}
+  _mostBack: {fileID: 9063500955778446452}
 --- !u!1 &8341494825136077015
 GameObject:
   m_ObjectHideFlags: 0

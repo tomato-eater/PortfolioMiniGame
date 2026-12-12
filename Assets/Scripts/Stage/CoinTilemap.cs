@@ -44,8 +44,16 @@ namespace KTC.Stage
 
         private void CollectCoinsInBounds(Collider2D other)
         {
+            if (_tilemap == null) return;
+
+            if (!Core.ScoreManager.Instance)
+            {
+                Debug.LogError("ScoreManagerが未生成");
+                return;
+            }
+
             //Playerでなければ　飛ばす
-            if(!other.CompareTag("Player"))
+            if (!other.CompareTag("Player"))
             {
                 return;
             }
